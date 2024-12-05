@@ -21,9 +21,12 @@ Welcome to the testbed_micropython wiki!
 
 * Flexibility
 
-  * Octoprobe github action: The tests should be triggered by github actions and the testresults returned to github
-  * Octoprobe command line: The tests may be started from the command line.
-  * No Octoprobe, no powercycling, no flashing: Test may run against a connected tentacle withoug involving octoprobe.
+  * `OctoprobeGithubAction`: The tests should be triggered by github actions and the testresults returned to github.
+    * This will include powercycling and flashing of the MCUs.
+  * `OctoprobeCL`: The tests may be started from the command line.
+    * This will include powercycling and flashing of the MCUs.
+  * `OctoprobeNone`: Test may run against a connected tentacle withoug involving octoprobe.
+    * This will NOT powercycle nor flash the MCUs. It is assumed, the the firmware was flashed previously by hand.
 
 # Implementation
 

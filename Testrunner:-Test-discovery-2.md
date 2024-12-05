@@ -56,3 +56,5 @@ While ConnectedTentacle available:
       yield TestRun
 ```
 
+Problem of above algorithm:
+  * Single ConnectedTentacle tests will be selected till they are exhausted. Eventually, more than one ConnectedTentacle will be available and will get a chance to be selected. 

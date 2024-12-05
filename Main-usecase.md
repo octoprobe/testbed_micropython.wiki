@@ -27,3 +27,22 @@ Welcome to the testbed_micropython wiki!
 
 # Implementation
 
+* No pytest:
+  * As the tests should run in parallel, pytest might not be able the complexity.
+
+* Implement new to testrunner:
+  * Which allows to run the tests for every tentacle in parallel.
+    * Every parallel test have to be able to filter the udev event on the very same target.
+  * We use asyncio to implement parallelism. Exceptions to this are:
+    * The tests are based on mpremote which in NOT asyncio: Every test will run in its own thred (subprocess).
+    * The flashing (picotool, esptool, dfu-util) will run in there own thread (subprocess).
+  * The testrunner is in the PATH and have to be called from a `micropython-repo>/test` folder.
+
+* Tentacles
+  * The tentacles will NOT use the octobus (the 40 pin connector). So tests are MCU only.
+  * However the design should allow to make use of the octobus later.
+  * As the tentacles will only require minimal connections to be soldered (ground and connecting two pins on the MCU), it will take only 15min to solder a tentacle.
+   
+* first `testbed_micropython` instances
+  * au_dpgeorge_1: Run by @dpgeorge
+  * ch_maerki_1: Run by @hmaerki

@@ -4,8 +4,10 @@ Welcome to the testbed_micropython wiki!
 
 * There are many tests in https://github.com/micropython/micropython/tree/master/tests.
 
-  * These tests require one board to be connected to the computer and will take about 1 hour per board.
-  * So testing 10 boards will take about 10h.
+  * These tests require one board to be connected to the computer and will take about 15min per board.
+  * WLAN: tentacle(AP) <-> tentacle(STA)
+  * WLAN: tentacle(STA) <- AP -> tentalce(STA)
+  * So testing 16 boards will take about 4h.
 
 * Release testing
 
@@ -25,7 +27,7 @@ Welcome to the testbed_micropython wiki!
     * This will include powercycling and flashing of the MCUs.
   * `OctoprobeCL`: The tests may be started from the command line.
     * This will include powercycling and flashing of the MCUs.
-  * `OctoprobeNone`: Test may run against a connected tentacle withoug involving octoprobe.
+  * `OctoprobeNone`: Test may run against a connected tentacle or Board withoug involving octoprobe.
     * This will NOT powercycle nor flash the MCUs. It is assumed, the the firmware was flashed previously by hand.
 
 # Implementation
@@ -53,13 +55,13 @@ Welcome to the testbed_micropython wiki!
   * ch_maerki_1: Run by @hmaerki
 
 * `testbed_micropython` layering
-  * Layering: octoprobe <- testbed_micropython <- testbed_micrpython
+  * Layering: octoprobe <- testbed_micropython <- testbed_tutorial
   * Summary of each layer:
     * octoprobe: Communication to the tentacles, usb hubs.
       * May be used to test micropython, circuitpython, zephyr, arduino.
     * testbed_micropython:
       * Includes flashing of all micropython boards and allows to run `<micropython-repo>/tests`.
-      * Non pytst testrunner allow parallel testing.
+      * Non pytest testrunner allow parallel testing.
     * testbed_tutorial:
       * Reuses flashing mechanisms from `test_micropython`.
       * Adds pytest.

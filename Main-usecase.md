@@ -51,3 +51,10 @@ Welcome to the testbed_micropython wiki!
 * first `testbed_micropython` instances
   * au_dpgeorge_1: Run by @dpgeorge
   * ch_maerki_1: Run by @hmaerki
+
+* `testbed_micropython` layering
+  * Layering: octoprobe <- testbed_micropython <- testbed_micrpython
+  * Summary of each layer:
+    * octoprobe: Communication to the tentacles, usb hubs. May be used to test micropython, circuitpython, zephyr, arduino.
+    * testbed_micropython: Includes flashing of all micropython boards and allows to run `<micropython-repo>/tests`.
+    * testbed_tutorial: Reuses flashing mechanisms from `test_micropython`. pytest, 

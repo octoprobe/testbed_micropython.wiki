@@ -55,6 +55,12 @@ Welcome to the testbed_micropython wiki!
 * `testbed_micropython` layering
   * Layering: octoprobe <- testbed_micropython <- testbed_micrpython
   * Summary of each layer:
-    * octoprobe: Communication to the tentacles, usb hubs. May be used to test micropython, circuitpython, zephyr, arduino.
-    * testbed_micropython: Includes flashing of all micropython boards and allows to run `<micropython-repo>/tests`.
-    * testbed_tutorial: Reuses flashing mechanisms from `test_micropython`. pytest, 
+    * octoprobe: Communication to the tentacles, usb hubs.
+      * May be used to test micropython, circuitpython, zephyr, arduino.
+    * testbed_micropython:
+      * Includes flashing of all micropython boards and allows to run `<micropython-repo>/tests`.
+      * Non pytst testrunner allow parallel testing.
+    * testbed_tutorial:
+      * Reuses flashing mechanisms from `test_micropython`.
+      * Adds pytest.
+      * Multi tentacle tests (MCU, devices, DAQ) using the octobus. 

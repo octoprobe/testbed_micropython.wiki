@@ -42,12 +42,17 @@ Strategy to run test so that the test run terminates as quick as possible.
 
 # Algorithm
 
-* Run TestGenerator
-  for TestRunSpec in generate_spec():
-      if TestRunSpec in ListTestsDone:
-         continue
+```
+list_remaining_test_run_specs = generate_specs()
+While ConnectedTentacle available:
+  if len(list_remaining_test_run_specs) == 0:
+      return # We are done
+  for TestRunSpec in list_remaining_test_run_specs:
       list_testrun = generate_tests(TestRunSpec)
       calculate_priority(list_testrun)
       list_testrun.sort()
-      return list_testrun[-1]
+      TestRun = list_testrun[-1]
+      del list_remaining_test_run_specs[TestRun]
+      yield TestRun
+```
 

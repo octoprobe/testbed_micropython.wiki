@@ -30,13 +30,15 @@ Welcome to the testbed_micropython wiki!
 * No pytest:
   * As the tests should run in parallel, pytest might not be able the complexity.
 
-* Implement new to testrunner:
+* Implement new testrunner:
   * Which allows to run the tests for every tentacle in parallel.
+    * Goal: Time for testing is constant: Test 1 tentacle will require the sime time a 10 tentacles.
     * Every parallel test have to be able to filter the udev event on the very same target.
   * We use asyncio to implement parallelism. Exceptions to this are:
     * The tests are based on mpremote which in NOT asyncio: Every test will run in its own thred (subprocess).
     * The flashing (picotool, esptool, dfu-util) will run in there own thread (subprocess).
   * The testrunner is in the PATH and have to be called from a `micropython-repo>/test` folder.
+  * A parameter to the testrunner allows to specify a testdirectory/testfile.
 
 * Tentacles
   * The tentacles will NOT use the octobus (the 40 pin connector). So tests are MCU only.

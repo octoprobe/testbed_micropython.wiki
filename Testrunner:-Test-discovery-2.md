@@ -57,4 +57,5 @@ While ConnectedTentacle available:
 ```
 
 Problem of above algorithm:
-  * Single ConnectedTentacle tests will be selected till they are exhausted. Eventually, more than one ConnectedTentacle will be available and will get a chance to be selected. 
+  * Single ConnectedTentacle tests will be selected till they are exhausted. Eventually, more than one ConnectedTentacle will be available and will get a chance to be selected.
+  * TestSpec could be: Test 'RP2_PICO2W-RISCV'WLAN_STA againts to other boards. One TestRun would satisfy 1-2 Testspecs! 
